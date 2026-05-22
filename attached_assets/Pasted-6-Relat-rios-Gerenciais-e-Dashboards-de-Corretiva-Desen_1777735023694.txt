@@ -1,0 +1,37 @@
+6. Relatórios Gerenciais e Dashboards de Corretiva
+Desenvolvimento de 4 visões analíticas para acompanhamento das métricas de manutenção
+no pátio:
+6.1. Top 20 Conjuntos - Permanência por Serviço e Total
+• Objetivo: Identificar as carretas com maior tempo de box.
+• Formato: Gráfico de barras horizontais empilhadas.
+• Métricas: Eixo Y com a identificação do conjunto (Placas). Eixo X com horas totais
+acumuladas. O tempo de cada placa deve ser segmentado e colorido por categoria de serviço
+(Estrutural, Pneumática, Borracharia, Mecânica, Elétrica, Suspensão).
+6.2. Comparativo Analítico: Frequência vs. Severidade
+• Objetivo: Analisar o impacto de cada categoria na operação.
+• Formato: Dois gráficos de barras horizontais dispostos lado a lado.
+• Gráfico 1 (Frequência): Volumetria (Quantidade de O.S.) por categoria, em valor absoluto e
+percentual.
+• Gráfico 2 (Severidade): Tempo Total gasto (horas) por categoria, em valor absoluto e
+percentual.
+6.3. Tempo Médio de Corretivas
+• Objetivo: Monitorar o cumprimento da meta de tempo diário.
+• Formato: Gráfico de barras verticais.
+• Métricas: Eixo X (dias do mês) e Eixo Y (tempo médio em minutos). Inclusão de uma linha
+horizontal pontilhada de Meta (ex: 120 minutos).
+• Cores: Azul (Dentro do Prazo) e Vermelho (Acima do Limite).
+• KPIs de Rodapé: Total Executado (O.S.), % No Prazo (<120m), % Quick Service (<30m) e
+Tempo Médio Geral do período.
+6.4. Quantidade de Corretivas e Tempo de Atendimento
+• Objetivo: Acompanhar o volume diário segmentado pela eficiência.
+• Formato: Gráfico de barras verticais empilhadas.
+• Métricas: Eixo X (dias) e Eixo Y (Quantidade de O.S.).
+• Categorias de Empilhamento: Amarelo (Quick Service < 30m), Verde (No Prazo 30-120m) e
+Vermelho (Fora do Prazo > 120m).
+• KPIs de Rodapé: Os mesmos totalizadores do painel 6.3.
+
+Tópico 7: Referenciamento Geométrico e Mapeamento de Ativos
+• Identificação por Coordenadas: Cada componente deve possuir um ID único baseado em
+sua posição.
+o Exemplo: Pneu 08 (SR2) — Onde "08" é o número do pneu e "SR2" indica o segundo
+eixo do semirreboque.

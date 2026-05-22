@@ -1,0 +1,1263 @@
+{
+  "id": "22863593-e9c4-4538-8e3f-b54207e51654",
+  "prevId": "00000000-0000-0000-0000-000000000000",
+  "version": "7",
+  "dialect": "postgresql",
+  "tables": {
+    "public.agendamentos_preventiva": {
+      "name": "agendamentos_preventiva",
+      "schema": "",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "serial",
+          "primaryKey": true,
+          "notNull": true
+        },
+        "placa": {
+          "name": "placa",
+          "type": "varchar(10)",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "placa2": {
+          "name": "placa2",
+          "type": "varchar(10)",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "placa3": {
+          "name": "placa3",
+          "type": "varchar(10)",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "nome_conjunto": {
+          "name": "nome_conjunto",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "''"
+        },
+        "tipo_conjunto": {
+          "name": "tipo_conjunto",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "empresa": {
+          "name": "empresa",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "transportadora": {
+          "name": "transportadora",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "''"
+        },
+        "com_termac": {
+          "name": "com_termac",
+          "type": "boolean",
+          "primaryKey": false,
+          "notNull": true,
+          "default": false
+        },
+        "intervalo": {
+          "name": "intervalo",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "data_agendada": {
+          "name": "data_agendada",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "hora_agendada": {
+          "name": "hora_agendada",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "status": {
+          "name": "status",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "'Agendada'"
+        },
+        "inicio_execucao": {
+          "name": "inicio_execucao",
+          "type": "bigint",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "fim_execucao": {
+          "name": "fim_execucao",
+          "type": "bigint",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "qualidade_por_nome": {
+          "name": "qualidade_por_nome",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "created_at": {
+          "name": "created_at",
+          "type": "timestamp",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {},
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {},
+      "isRLSEnabled": false
+    },
+    "public.conjuntos": {
+      "name": "conjuntos",
+      "schema": "",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "serial",
+          "primaryKey": true,
+          "notNull": true
+        },
+        "placa1": {
+          "name": "placa1",
+          "type": "varchar(10)",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "placa2": {
+          "name": "placa2",
+          "type": "varchar(10)",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "placa3": {
+          "name": "placa3",
+          "type": "varchar(10)",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "tipo_conjunto": {
+          "name": "tipo_conjunto",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "empresa": {
+          "name": "empresa",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "transportadora": {
+          "name": "transportadora",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "''"
+        },
+        "ativo": {
+          "name": "ativo",
+          "type": "boolean",
+          "primaryKey": false,
+          "notNull": true,
+          "default": true
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {},
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {},
+      "isRLSEnabled": false
+    },
+    "public.empresas": {
+      "name": "empresas",
+      "schema": "",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "serial",
+          "primaryKey": true,
+          "notNull": true
+        },
+        "nome": {
+          "name": "nome",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "ativo": {
+          "name": "ativo",
+          "type": "boolean",
+          "primaryKey": false,
+          "notNull": true,
+          "default": true
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {},
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {
+        "empresas_nome_unique": {
+          "name": "empresas_nome_unique",
+          "nullsNotDistinct": false,
+          "columns": [
+            "nome"
+          ]
+        }
+      },
+      "policies": {},
+      "checkConstraints": {},
+      "isRLSEnabled": false
+    },
+    "public.funcionarios": {
+      "name": "funcionarios",
+      "schema": "",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "serial",
+          "primaryKey": true,
+          "notNull": true
+        },
+        "nome": {
+          "name": "nome",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "pin": {
+          "name": "pin",
+          "type": "varchar(4)",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "cargo": {
+          "name": "cargo",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "perm_nova_os": {
+          "name": "perm_nova_os",
+          "type": "boolean",
+          "primaryKey": false,
+          "notNull": true,
+          "default": false
+        },
+        "perm_diagnostico": {
+          "name": "perm_diagnostico",
+          "type": "boolean",
+          "primaryKey": false,
+          "notNull": true,
+          "default": false
+        },
+        "perm_manutencao": {
+          "name": "perm_manutencao",
+          "type": "boolean",
+          "primaryKey": false,
+          "notNull": true,
+          "default": false
+        },
+        "perm_qualidade": {
+          "name": "perm_qualidade",
+          "type": "boolean",
+          "primaryKey": false,
+          "notNull": true,
+          "default": false
+        },
+        "perm_aguardando_peca": {
+          "name": "perm_aguardando_peca",
+          "type": "boolean",
+          "primaryKey": false,
+          "notNull": true,
+          "default": false
+        },
+        "perm_aguardando_aprovacao": {
+          "name": "perm_aguardando_aprovacao",
+          "type": "boolean",
+          "primaryKey": false,
+          "notNull": true,
+          "default": false
+        },
+        "perm_acompanhar_os": {
+          "name": "perm_acompanhar_os",
+          "type": "boolean",
+          "primaryKey": false,
+          "notNull": true,
+          "default": false
+        },
+        "perm_laudo_tecnico": {
+          "name": "perm_laudo_tecnico",
+          "type": "boolean",
+          "primaryKey": false,
+          "notNull": true,
+          "default": false
+        },
+        "ativo": {
+          "name": "ativo",
+          "type": "boolean",
+          "primaryKey": false,
+          "notNull": true,
+          "default": true
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {},
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {
+        "funcionarios_pin_unique": {
+          "name": "funcionarios_pin_unique",
+          "nullsNotDistinct": false,
+          "columns": [
+            "pin"
+          ]
+        }
+      },
+      "policies": {},
+      "checkConstraints": {},
+      "isRLSEnabled": false
+    },
+    "public.ordens_servico": {
+      "name": "ordens_servico",
+      "schema": "",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "serial",
+          "primaryKey": true,
+          "notNull": true
+        },
+        "numero": {
+          "name": "numero",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "placa": {
+          "name": "placa",
+          "type": "varchar(10)",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "conjunto": {
+          "name": "conjunto",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "empresa": {
+          "name": "empresa",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "transportadora": {
+          "name": "transportadora",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "responsavel": {
+          "name": "responsavel",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "status": {
+          "name": "status",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "'diagnostico'"
+        },
+        "codigo_acesso": {
+          "name": "codigo_acesso",
+          "type": "varchar(10)",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "data_criacao": {
+          "name": "data_criacao",
+          "type": "timestamp",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        },
+        "responsavel_diagnostico_id": {
+          "name": "responsavel_diagnostico_id",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "responsavel_diagnostico_nome": {
+          "name": "responsavel_diagnostico_nome",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "responsavel_diagnostico_ip": {
+          "name": "responsavel_diagnostico_ip",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "inicio_diagnostico": {
+          "name": "inicio_diagnostico",
+          "type": "timestamp",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "fim_diagnostico": {
+          "name": "fim_diagnostico",
+          "type": "timestamp",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "responsavel_manutencao_id": {
+          "name": "responsavel_manutencao_id",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "responsavel_manutencao_nome": {
+          "name": "responsavel_manutencao_nome",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "responsavel_manutencao_ip": {
+          "name": "responsavel_manutencao_ip",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "inicio_manutencao": {
+          "name": "inicio_manutencao",
+          "type": "timestamp",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "fim_manutencao": {
+          "name": "fim_manutencao",
+          "type": "timestamp",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "responsavel_qualidade_id": {
+          "name": "responsavel_qualidade_id",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "responsavel_qualidade_nome": {
+          "name": "responsavel_qualidade_nome",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "responsavel_qualidade_ip": {
+          "name": "responsavel_qualidade_ip",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "observacao_geral_qualidade": {
+          "name": "observacao_geral_qualidade",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "laudo_tecnico": {
+          "name": "laudo_tecnico",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "causa_manutencao": {
+          "name": "causa_manutencao",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "data_finalizacao": {
+          "name": "data_finalizacao",
+          "type": "timestamp",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "tempo_retrabalho": {
+          "name": "tempo_retrabalho",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": false,
+          "default": 0
+        },
+        "tipo_conjunto": {
+          "name": "tipo_conjunto",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "placa2": {
+          "name": "placa2",
+          "type": "varchar(10)",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "placa3": {
+          "name": "placa3",
+          "type": "varchar(10)",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "rodas": {
+          "name": "rodas",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "mecanica": {
+          "name": "mecanica",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "catracas": {
+          "name": "catracas",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {},
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {
+        "ordens_servico_numero_unique": {
+          "name": "ordens_servico_numero_unique",
+          "nullsNotDistinct": false,
+          "columns": [
+            "numero"
+          ]
+        }
+      },
+      "policies": {},
+      "checkConstraints": {},
+      "isRLSEnabled": false
+    },
+    "public.os_item_historico": {
+      "name": "os_item_historico",
+      "schema": "",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "serial",
+          "primaryKey": true,
+          "notNull": true
+        },
+        "os_item_id": {
+          "name": "os_item_id",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "os_id": {
+          "name": "os_id",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "tipo": {
+          "name": "tipo",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "executado_por_id": {
+          "name": "executado_por_id",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "executado_por_nome": {
+          "name": "executado_por_nome",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "executado_por_ip": {
+          "name": "executado_por_ip",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "tempo_gasto": {
+          "name": "tempo_gasto",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "inicio_timer": {
+          "name": "inicio_timer",
+          "type": "bigint",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "fim_timer": {
+          "name": "fim_timer",
+          "type": "bigint",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "resultado": {
+          "name": "resultado",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "observacao": {
+          "name": "observacao",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "data_registro": {
+          "name": "data_registro",
+          "type": "timestamp",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {},
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {},
+      "isRLSEnabled": false
+    },
+    "public.os_itens": {
+      "name": "os_itens",
+      "schema": "",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "serial",
+          "primaryKey": true,
+          "notNull": true
+        },
+        "os_id": {
+          "name": "os_id",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "categoria": {
+          "name": "categoria",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "descricao": {
+          "name": "descricao",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "item": {
+          "name": "item",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "descricao_custom": {
+          "name": "descricao_custom",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "tempo_estimado": {
+          "name": "tempo_estimado",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "acao": {
+          "name": "acao",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "observacao": {
+          "name": "observacao",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "inicio_timer": {
+          "name": "inicio_timer",
+          "type": "bigint",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "timer_pausado": {
+          "name": "timer_pausado",
+          "type": "boolean",
+          "primaryKey": false,
+          "notNull": false,
+          "default": false
+        },
+        "inicio_pausa": {
+          "name": "inicio_pausa",
+          "type": "timestamp",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "total_pausa": {
+          "name": "total_pausa",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": false,
+          "default": 0
+        },
+        "peca_solicitada": {
+          "name": "peca_solicitada",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "aguardando_peca": {
+          "name": "aguardando_peca",
+          "type": "boolean",
+          "primaryKey": false,
+          "notNull": false,
+          "default": false
+        },
+        "inicio_aguardando_peca": {
+          "name": "inicio_aguardando_peca",
+          "type": "bigint",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "tempo_executado_antes_aguardar_peca": {
+          "name": "tempo_executado_antes_aguardar_peca",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "tempo_total_aguardando_peca": {
+          "name": "tempo_total_aguardando_peca",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "aguardando_aprovacao": {
+          "name": "aguardando_aprovacao",
+          "type": "boolean",
+          "primaryKey": false,
+          "notNull": false,
+          "default": false
+        },
+        "inicio_aguardando_aprovacao": {
+          "name": "inicio_aguardando_aprovacao",
+          "type": "bigint",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "tempo_executado_antes_aguardar_aprovacao": {
+          "name": "tempo_executado_antes_aguardar_aprovacao",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "tempo_total_aguardando_aprovacao": {
+          "name": "tempo_total_aguardando_aprovacao",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "motivo_aprovacao": {
+          "name": "motivo_aprovacao",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "observacao_qualidade": {
+          "name": "observacao_qualidade",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "foto_url": {
+          "name": "foto_url",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "foto_diagnostico": {
+          "name": "foto_diagnostico",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "foto_manutencao": {
+          "name": "foto_manutencao",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "foto_qualidade": {
+          "name": "foto_qualidade",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "executado": {
+          "name": "executado",
+          "type": "boolean",
+          "primaryKey": false,
+          "notNull": false,
+          "default": false
+        },
+        "executado_por_id": {
+          "name": "executado_por_id",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "executado_por_nome": {
+          "name": "executado_por_nome",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "executado_por_ip": {
+          "name": "executado_por_ip",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {},
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {},
+      "isRLSEnabled": false
+    },
+    "public.preventiva_checklist": {
+      "name": "preventiva_checklist",
+      "schema": "",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "serial",
+          "primaryKey": true,
+          "notNull": true
+        },
+        "tipo": {
+          "name": "tipo",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "tipo_conjunto": {
+          "name": "tipo_conjunto",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "mapa": {
+          "name": "mapa",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "ponto_id": {
+          "name": "ponto_id",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "label": {
+          "name": "label",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "ativo": {
+          "name": "ativo",
+          "type": "boolean",
+          "primaryKey": false,
+          "notNull": true,
+          "default": true
+        },
+        "acao": {
+          "name": "acao",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "observacao": {
+          "name": "observacao",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "tempo": {
+          "name": "tempo",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": false
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {},
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {},
+      "isRLSEnabled": false
+    },
+    "public.preventiva_itens": {
+      "name": "preventiva_itens",
+      "schema": "",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "serial",
+          "primaryKey": true,
+          "notNull": true
+        },
+        "agendamento_id": {
+          "name": "agendamento_id",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "ponto_id": {
+          "name": "ponto_id",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "label": {
+          "name": "label",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "mapa": {
+          "name": "mapa",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "acao": {
+          "name": "acao",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "observacao": {
+          "name": "observacao",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "tempo": {
+          "name": "tempo",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "executado": {
+          "name": "executado",
+          "type": "boolean",
+          "primaryKey": false,
+          "notNull": true,
+          "default": false
+        },
+        "executado_por_nome": {
+          "name": "executado_por_nome",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "observacao_execucao": {
+          "name": "observacao_execucao",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "aprovado": {
+          "name": "aprovado",
+          "type": "boolean",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "aprovado_por_nome": {
+          "name": "aprovado_por_nome",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "observacao_qualidade": {
+          "name": "observacao_qualidade",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "reprovado": {
+          "name": "reprovado",
+          "type": "boolean",
+          "primaryKey": false,
+          "notNull": true,
+          "default": false
+        },
+        "aguardando_peca": {
+          "name": "aguardando_peca",
+          "type": "boolean",
+          "primaryKey": false,
+          "notNull": false,
+          "default": false
+        },
+        "descricao_peca": {
+          "name": "descricao_peca",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "aguardando_autorizacao": {
+          "name": "aguardando_autorizacao",
+          "type": "boolean",
+          "primaryKey": false,
+          "notNull": false,
+          "default": false
+        },
+        "motivo_autorizacao": {
+          "name": "motivo_autorizacao",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "inicio_timer": {
+          "name": "inicio_timer",
+          "type": "bigint",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "timer_pausado": {
+          "name": "timer_pausado",
+          "type": "boolean",
+          "primaryKey": false,
+          "notNull": false,
+          "default": false
+        },
+        "inicio_pausa": {
+          "name": "inicio_pausa",
+          "type": "bigint",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "total_pausa": {
+          "name": "total_pausa",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": false,
+          "default": 0
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {},
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {},
+      "isRLSEnabled": false
+    },
+    "public.transportadoras": {
+      "name": "transportadoras",
+      "schema": "",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "serial",
+          "primaryKey": true,
+          "notNull": true
+        },
+        "nome": {
+          "name": "nome",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "ativo": {
+          "name": "ativo",
+          "type": "boolean",
+          "primaryKey": false,
+          "notNull": true,
+          "default": true
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {},
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {
+        "transportadoras_nome_unique": {
+          "name": "transportadoras_nome_unique",
+          "nullsNotDistinct": false,
+          "columns": [
+            "nome"
+          ]
+        }
+      },
+      "policies": {},
+      "checkConstraints": {},
+      "isRLSEnabled": false
+    },
+    "public.users": {
+      "name": "users",
+      "schema": "",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "varchar",
+          "primaryKey": true,
+          "notNull": true,
+          "default": "gen_random_uuid()"
+        },
+        "username": {
+          "name": "username",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "password": {
+          "name": "password",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {},
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {
+        "users_username_unique": {
+          "name": "users_username_unique",
+          "nullsNotDistinct": false,
+          "columns": [
+            "username"
+          ]
+        }
+      },
+      "policies": {},
+      "checkConstraints": {},
+      "isRLSEnabled": false
+    },
+    "public.veiculos": {
+      "name": "veiculos",
+      "schema": "",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "serial",
+          "primaryKey": true,
+          "notNull": true
+        },
+        "placa": {
+          "name": "placa",
+          "type": "varchar(10)",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "tipo": {
+          "name": "tipo",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "empresa": {
+          "name": "empresa",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "transportadora": {
+          "name": "transportadora",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "''"
+        },
+        "status": {
+          "name": "status",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "'Em Operação'"
+        },
+        "ultima_manutencao": {
+          "name": "ultima_manutencao",
+          "type": "timestamp",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "ativo": {
+          "name": "ativo",
+          "type": "boolean",
+          "primaryKey": false,
+          "notNull": true,
+          "default": true
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {},
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {
+        "veiculos_placa_unique": {
+          "name": "veiculos_placa_unique",
+          "nullsNotDistinct": false,
+          "columns": [
+            "placa"
+          ]
+        }
+      },
+      "policies": {},
+      "checkConstraints": {},
+      "isRLSEnabled": false
+    }
+  },
+  "enums": {},
+  "schemas": {},
+  "sequences": {},
+  "roles": {},
+  "policies": {},
+  "views": {},
+  "_meta": {
+    "columns": {},
+    "schemas": {},
+    "tables": {}
+  }
+}
